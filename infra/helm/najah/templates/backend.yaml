@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: najah-backend
+  labels: { app: najah-backend }
+spec:
+  replicas: {{ .Values.backend.replicas }}
+  selector:
+    matchLabels: { app: najah-backend }
+  template:
+    metadata:
+      labels: { app: najah-backend }
+    spec:
+      containers:
+        - name: backend
+          image: {{ .Values.backend.image }}
+          ports:
+            - containerPort: {{ .Values.backend.port }}
+          env:
+            {{- range $key, $value := .Values.backend.env }}
+            - name: {{ $key }}
+              value: {{ $value | quote }}
+            {{- end }}
+            - name: NAJAH_DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.backend.dbSecretName }}
+                  key: password
+          readinessProbe:
+            httpGet: { path: /actuator/health/readiness, port: {{ .Values.backend.port }} }
+          livenessProbe:
+            httpGet: { path: /actuator/health/liveness, port: {{ .Values.backend.port }} }
+          resources: {{- toYaml .Values.backend.resources | nindent 12 }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: najah-backend
+spec:
+  selector: { app: najah-backend }
+  ports:
+    - port: 80
+      targetPort: {{ .Values.backend.port }}

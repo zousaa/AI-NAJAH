@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: najah-ai-service
+  labels: { app: najah-ai-service }
+spec:
+  replicas: {{ .Values.aiService.replicas }}
+  selector:
+    matchLabels: { app: najah-ai-service }
+  template:
+    metadata:
+      labels: { app: najah-ai-service }
+    spec:
+      containers:
+        - name: ai-service
+          image: {{ .Values.aiService.image }}
+          ports:
+            - containerPort: {{ .Values.aiService.port }}
+          readinessProbe:
+            httpGet: { path: /health, port: {{ .Values.aiService.port }} }
+          resources: {{- toYaml .Values.aiService.resources | nindent 12 }}
+---
+# Service interne uniquement : le service IA n'est jamais exposé aux apps (ADR-002).
+apiVersion: v1
+kind: Service
+metadata:
+  name: najah-ai-service
+spec:
+  selector: { app: najah-ai-service }
+  ports:
+    - port: {{ .Values.aiService.port }}
+      targetPort: {{ .Values.aiService.port }}
