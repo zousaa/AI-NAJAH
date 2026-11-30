@@ -1,0 +1,54 @@
+{
+  "realm": "najah",
+  "enabled": true,
+  "internationalizationEnabled": true,
+  "supportedLocales": ["fr", "ar"],
+  "defaultLocale": "fr",
+  "roles": {
+    "realm": [
+      { "name": "student" },
+      { "name": "parent" },
+      { "name": "teacher" },
+      { "name": "school-admin" },
+      { "name": "najah-admin" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "najah-web",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": ["http://localhost:5173/*"],
+      "webOrigins": ["http://localhost:5173"],
+      "attributes": { "pkce.code.challenge.method": "S256" }
+    },
+    {
+      "clientId": "najah-mobile",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "redirectUris": ["najah://auth"],
+      "attributes": { "pkce.code.challenge.method": "S256" }
+    }
+  ],
+  "users": [
+    {
+      "username": "admin-dev",
+      "enabled": true,
+      "credentials": [{ "type": "password", "value": "admin-dev", "temporary": false }],
+      "realmRoles": ["najah-admin"]
+    },
+    {
+      "username": "prof-dev",
+      "enabled": true,
+      "credentials": [{ "type": "password", "value": "prof-dev", "temporary": false }],
+      "realmRoles": ["teacher"]
+    },
+    {
+      "username": "eleve-dev",
+      "enabled": true,
+      "credentials": [{ "type": "password", "value": "eleve-dev", "temporary": false }],
+      "realmRoles": ["student"]
+    }
+  ]
+}

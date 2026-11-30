@@ -1,0 +1,20 @@
+{
+  "name": "najah-mobile",
+  "version": "0.1.0",
+  "private": true,
+  "main": "expo/AppEntry.js",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "align-deps": "expo install --fix"
+  },
+  "dependencies": {
+    "expo": "~58.1.0",
+    "react": "19.3.1",
+    "react-native": "0.88.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "typescript": "^5.9.0"
+  }
+}

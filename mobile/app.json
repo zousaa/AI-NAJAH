@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "Najah",
+    "slug": "najah",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "ma.najah.app"
+    },
+    "ios": {
+      "bundleIdentifier": "ma.najah.app"
+    },
+    "extra": {
+      "apiBaseUrl": "http://10.0.2.2:8080"
+    }
+  }
+}

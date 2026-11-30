@@ -1,0 +1,64 @@
+:root {
+  --najah-green: #0e7c66;
+  --najah-ink: #12172b;
+  --najah-ground: #f5f6f8;
+  --najah-saffron: #f2b84b;
+  font-family: Inter, system-ui, sans-serif;
+  color: var(--najah-ink);
+  background: var(--najah-ground);
+}
+
+body {
+  margin: 0;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 24px;
+  background: #fff;
+  border-bottom: 1px solid #e4e6ec;
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--najah-green);
+}
+
+.topbar nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: 1;
+}
+
+.topbar a {
+  padding: 8px 12px;
+  border-radius: 10px;
+  color: var(--najah-ink);
+  text-decoration: none;
+}
+
+.topbar a.active {
+  background: #e6f3ef;
+  color: #0a5c4c;
+  font-weight: 600;
+}
+
+.topbar button {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid #d5d9e2;
+  background: #fff;
+  font: inherit;
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}

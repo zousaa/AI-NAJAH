@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: najah-backend
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: ${NAJAH_DB_URL:jdbc:postgresql://localhost:5432/najah}
+    username: ${NAJAH_DB_USER:najah}
+    password: ${NAJAH_DB_PASSWORD:najah-dev}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${NAJAH_OIDC_ISSUER:http://localhost:8180/realms/najah}
+  modulith:
+    events:
+      jdbc:
+        schema-initialization:
+          enabled: true
+      republish-outstanding-events-on-restart: true
+
+najah:
+  ai-service:
+    base-url: ${NAJAH_AI_URL:http://localhost:8000}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
